@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Assembly Language - Microprocessors</title>
+    <style>
+      :root {
+        --primary: #2c3e50;
+        --secondary: #3498db;
+        --accent: #e74c3c;
+        --success: #2ecc71;
+        --warning: #f39c12;
+        --light: #ecf0f1;
+        --dark: #2c3e50;
+        --gray: #95a5a6;
+        --purple: #9b59b6;
+        --teal: #1abc9c;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+        color: #333;
+        line-height: 1.6;
+        min-height: 100vh;
+      }
+
+      .container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+
+      header {
+        background: rgba(255, 255, 255, 0.95);
+        color: var(--primary);
+        padding: 40px 0;
+        text-align: center;
+        border-radius: 20px 20px 0 0;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+        margin-bottom: 30px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      header::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 5px;
+        background: linear-gradient(
+          to right,
+          var(--secondary),
+          var(--accent),
+          var(--purple),
+          var(--teal)
+        );
+      }
+
+      h1 {
+        font-size: 3rem;
+        margin-bottom: 15px;
+        font-weight: 800;
+        background: linear-gradient(to right, var(--primary), var(--secondary));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .subtitle {
+        font-size: 1.4rem;
+        opacity: 0.9;
+        max-width: 800px;
+        margin: 0 auto 20px;
+        color: var(--dark);
+      }
+
+      .lecture-info {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        margin-top: 20px;
+        flex-wrap: wrap;
+      }
+
+      .info-badge {
+        background: linear-gradient(to right, var(--secondary), var(--primary));
+        color: white;
+        padding: 10px 20px;
+        border-radius: 25px;
+        font-size: 0.9rem;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+      }
+
+      .content-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+        margin-bottom: 40px;
+      }
+
+      @media (max-width: 1100px) {
+        .content-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .content-section {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 15px;
+        padding: 30px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        backdrop-filter: blur(10px);
+      }
+
+      .content-section:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+      }
+
+      h2 {
+        color: var(--primary);
+        border-bottom: 3px solid var(--secondary);
+        padding-bottom: 12px;
+        margin-bottom: 25px;
+        font-size: 1.8rem;
+        display: flex;
+        align-items: center;
+      }
+
+      h2 i {
+        margin-right: 10px;
+        color: var(--secondary);
+      }
+
+      h3 {
+        color: var(--primary);
+        margin: 20px 0 15px;
+        font-size: 1.4rem;
+        display: flex;
+        align-items: center;
+      }
+
+      h3 i {
+        margin-right: 8px;
+        color: var(--accent);
+      }
+
+      .summary-card {
+        background: white;
+        border-left: 4px solid var(--secondary);
+        padding: 20px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+      }
+
+      .summary-card:hover {
+        background: #f0f8ff;
+        transform: translateX(5px);
+        border-left-color: var(--accent);
+      }
+
+      .summary-card h4 {
+        color: var(--primary);
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+      }
+
+      .summary-card h4 i {
+        margin-right: 8px;
+        color: var(--accent);
+      }
+
+      .mode-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 20px;
+        margin-top: 20px;
+      }
+
+      .mode-card {
+        background: white;
+        border-radius: 10px;
+        padding: 20px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s ease;
+        border-top: 4px solid var(--secondary);
+      }
+
+      .mode-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
+      }
+
+      .mode-card h4 {
+        color: var(--primary);
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+      }
+
+      .mode-card h4 i {
+        margin-right: 8px;
+        color: var(--secondary);
+      }
+
+      .mode-card.machine-language {
+        border-top-color: var(--secondary);
+      }
+
+      .mode-card.push-pop {
+        border-top-color: var(--accent);
+      }
+
+      .mode-card.string {
+        border-top-color: var(--purple);
+      }
+
+      .code-example {
+        background: #2c3e50;
+        color: #ecf0f1;
+        padding: 15px;
+        border-radius: 8px;
+        font-family: "Courier New", monospace;
+        margin: 15px 0;
+        overflow-x: auto;
+        box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.3);
+      }
+
+      .register-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 20px 0;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+        border-radius: 8px;
+        overflow: hidden;
+      }
+
+      .register-table th,
+      .register-table td {
+        border: 1px solid #ddd;
+        padding: 12px 15px;
+        text-align: left;
+      }
+
+      .register-table th {
+        background: linear-gradient(to right, var(--primary), var(--secondary));
+        color: white;
+      }
+
+      .register-table tr:nth-child(even) {
+        background-color: #f8f9fa;
+      }
+
+      .register-table tr:hover {
+        background-color: #e9f7fe;
+      }
+
+      .instruction-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 20px 0;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+        border-radius: 8px;
+        overflow: hidden;
+      }
+
+      .instruction-table th,
+      .instruction-table td {
+        border: 1px solid #ddd;
+        padding: 12px 15px;
+        text-align: left;
+      }
+
+      .instruction-table th {
+        background: linear-gradient(to right, var(--primary), var(--teal));
+        color: white;
+      }
+
+      .instruction-table tr:nth-child(even) {
+        background-color: #f8f9fa;
+      }
+
+      .quiz-section {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 15px;
+        padding: 30px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        margin-bottom: 40px;
+        backdrop-filter: blur(10px);
+      }
+
+      .quiz-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+        flex-wrap: wrap;
+        gap: 15px;
+      }
+
+      .progress-bar {
+        height: 10px;
+        background: #eee;
+        border-radius: 5px;
+        margin: 20px 0;
+        overflow: hidden;
+        box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.1);
+      }
+
+      .progress {
+        height: 100%;
+        background: linear-gradient(
+          to right,
+          var(--secondary),
+          var(--accent),
+          var(--purple),
+          var(--teal)
+        );
+        width: 0%;
+        transition: width 0.5s ease;
+        border-radius: 5px;
+      }
+
+      .question {
+        margin-bottom: 30px;
+        padding-bottom: 25px;
+        border-bottom: 1px solid #eee;
+      }
+
+      .question:last-child {
+        border-bottom: none;
+      }
+
+      .question-number {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--secondary);
+        color: white;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        text-align: center;
+        margin-right: 12px;
+        font-weight: bold;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+      }
+
+      .question-text {
+        font-weight: 600;
+        margin-bottom: 15px;
+        font-size: 1.1rem;
+        color: var(--dark);
+      }
+
+      .options {
+        margin-left: 52px;
+      }
+
+      .option {
+        margin-bottom: 12px;
+        padding: 14px 18px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        border: 2px solid transparent;
+        background: #f8f9fa;
+      }
+
+      .option:hover {
+        background: #e9ecef;
+        border-color: #d1e7ff;
+      }
+
+      .option.selected {
+        background: #d4edda;
+        border-color: var(--success);
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(to right, var(--secondary), var(--primary));
+        color: white;
+        padding: 16px 32px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 1rem;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      }
+
+      .btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+      }
+
+      .btn i {
+        margin-right: 8px;
+      }
+
+      .btn-reset {
+        background: linear-gradient(to right, var(--gray), #7f8c8d);
+      }
+
+      .btn-secondary {
+        background: linear-gradient(to right, var(--accent), #c0392b);
+      }
+
+      .results {
+        margin-top: 30px;
+        padding: 25px;
+        background: var(--light);
+        border-radius: 10px;
+        display: none;
+        animation: fadeIn 0.5s ease;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .score {
+        font-size: 2rem;
+        font-weight: bold;
+        color: var(--primary);
+        margin-bottom: 20px;
+        text-align: center;
+      }
+
+      .score-value {
+        color: var(--accent);
+        font-size: 2.5rem;
+      }
+
+      .correct-answer {
+        color: var(--success);
+        font-weight: bold;
+      }
+
+      .incorrect-answer {
+        color: var(--accent);
+        font-weight: bold;
+      }
+
+      .result-item {
+        margin-bottom: 15px;
+        padding: 12px;
+        border-radius: 6px;
+      }
+
+      .result-correct {
+        background: #d4edda;
+        border-left: 4px solid var(--success);
+      }
+
+      .result-incorrect {
+        background: #f8d7da;
+        border-left: 4px solid var(--accent);
+      }
+
+      .action-buttons {
+        display: flex;
+        gap: 15px;
+        margin-top: 25px;
+        flex-wrap: wrap;
+      }
+
+      footer {
+        text-align: center;
+        padding: 30px;
+        margin-top: 40px;
+        color: white;
+        font-size: 0.9rem;
+        border-radius: 0 0 20px 20px;
+        background: rgba(0, 0, 0, 0.2);
+        backdrop-filter: blur(10px);
+      }
+
+      .chip-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 50px;
+        height: 50px;
+        background: var(--secondary);
+        color: white;
+        border-radius: 50%;
+        margin-right: 15px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      }
+
+      .tabs {
+        display: flex;
+        margin-bottom: 20px;
+        border-bottom: 2px solid #eee;
+      }
+
+      .tab {
+        padding: 12px 24px;
+        cursor: pointer;
+        border-bottom: 3px solid transparent;
+        transition: all 0.3s ease;
+        font-weight: 600;
+      }
+
+      .tab.active {
+        border-bottom-color: var(--secondary);
+        color: var(--secondary);
+      }
+
+      .tab-content {
+        display: none;
+      }
+
+      .tab-content.active {
+        display: block;
+      }
+
+      .instruction-example {
+        background: #f8f9fa;
+        border-left: 4px solid var(--secondary);
+        padding: 15px;
+        margin: 15px 0;
+        border-radius: 0 8px 8px 0;
+      }
+
+      .instruction-example h5 {
+        color: var(--primary);
+        margin-bottom: 8px;
+      }
+
+      .binary-code {
+        font-family: "Courier New", monospace;
+        background: #2c3e50;
+        color: white;
+        padding: 10px;
+        border-radius: 5px;
+        margin: 10px 0;
+      }
+
+      .field-explanation {
+        background: #e8f4f8;
+        border-left: 4px solid var(--teal);
+        padding: 15px;
+        margin: 15px 0;
+        border-radius: 0 8px 8px 0;
+      }
+    </style>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1><i class="fas fa-laptop-code"></i> Assembly Language</h1>
+        <p class="subtitle">
+          Lecture 4: Data Movement Instructions, Machine Language, and Stack
+          Operations
+        </p>
+        <div class="lecture-info">
+          <div class="info-badge">
+            <i class="fas fa-user"></i> Eng \ Ebrahim elghazaly
+          </div>
+          <div class="info-badge">
+            <i class="fas fa-book"></i> MICROPROCESSORS AND INTERFACING SYSTEMS
+          </div>
+          <div class="info-badge">
+            <i class="fas fa-code"></i> COURSE CODE: CCE 2108
+          </div>
+        </div>
+      </header>
+
+      <div class="content-grid">
+        <section class="content-section">
+          <h2>
+            <i class="fas fa-cogs"></i> Machine Language & MOV Instruction
+          </h2>
+
+          <div class="mode-grid">
+            <div class="mode-card machine-language">
+              <h4><i class="fas fa-microchip"></i> Machine Language</h4>
+              <p>
+                Native binary code that the microprocessor uses to control its
+                operation.
+              </p>
+              <ul>
+                <li>Instructions vary from 1 to 13 bytes</li>
+                <li>Over 100,000 instruction variations</li>
+                <li>Some bits are fixed, others vary per instruction</li>
+              </ul>
+            </div>
+
+            <div class="mode-card machine-language">
+              <h4><i class="fas fa-code"></i> Instruction Format</h4>
+              <p>
+                16-bit and 32-bit instruction formats with different components:
+              </p>
+              <div class="binary-code">
+                16-bit: | Opcode | MOD-REG-R/M | Displacement | Immediate |
+              </div>
+              <div class="binary-code">
+                32-bit: | Addr Size | Reg Size | Opcode | MOD-REG-R/M |
+                Scaled-index | Displacement | Immediate |
+              </div>
+            </div>
+
+            <div class="mode-card machine-language">
+              <h4><i class="fas fa-binary"></i> Opcode Byte</h4>
+              <p>First byte contains operation code and control bits:</p>
+              <div class="binary-code">| Opcode (6 bits) | D | W |</div>
+              <p>
+                D = Direction (0=from R/M, 1=to R/M)<br />
+                W = Width (0=byte, 1=word)
+              </p>
+            </div>
+
+            <div class="mode-card machine-language">
+              <h4><i class="fas fa-sliders-h"></i> MOD-REG-R/M Byte</h4>
+              <p>Second byte defines addressing mode and registers:</p>
+              <div class="binary-code">
+                | MOD (2 bits) | REG (3 bits) | R/M (3 bits) |
+              </div>
+              <p>
+                MOD = Addressing mode<br />
+                REG = Register<br />
+                R/M = Register/Memory operand
+              </p>
+            </div>
+          </div>
+
+          <h3><i class="fas fa-exchange-alt"></i> MOV Instruction Examples</h3>
+
+          <div class="instruction-example">
+            <h5>MOV BP, SP (Machine Code: 8BEC)</h5>
+            <div class="binary-code">
+              Byte 1: 10001011 (Opcode=100010, D=1, W=1)<br />
+              Byte 2: 11101100 (MOD=11, REG=101, R/M=100)
+            </div>
+            <p>Transfers SP contents to BP register</p>
+          </div>
+
+          <div class="instruction-example">
+            <h5>MOV DL, [DI] (Machine Code: 8A15)</h5>
+            <div class="binary-code">
+              Byte 1: 10001010 (Opcode=100010, D=1, W=0)<br />
+              Byte 2: 00010101 (MOD=00, REG=010, R/M=101)
+            </div>
+            <p>Transfers byte from memory at [DI] to DL register</p>
+          </div>
+        </section>
+
+        <section class="content-section">
+          <h2>
+            <i class="fas fa-layer-group"></i> Stack Operations & String
+            Instructions
+          </h2>
+
+          <div class="tabs">
+            <div class="tab active" data-tab="stack">Stack Operations</div>
+            <div class="tab" data-tab="string">String Instructions</div>
+          </div>
+
+          <div class="tab-content active" id="stack-tab">
+            <h3><i class="fas fa-database"></i> PUSH and POP Instructions</h3>
+
+            <div class="summary-card">
+              <h4><i class="fas fa-arrow-up"></i> PUSH Operation</h4>
+              <p>Stores data onto the stack (LIFO structure):</p>
+              <ul>
+                <li>Decrements SP by 2 (for 16-bit) or 4 (for 32-bit)</li>
+                <li>Stores data at new stack top</li>
+                <li>Works with registers, memory, immediate data</li>
+              </ul>
+              <div class="code-example">PUSH AX ; Store AX on stack</div>
+            </div>
+
+            <div class="summary-card">
+              <h4><i class="fas fa-arrow-down"></i> POP Operation</h4>
+              <p>Retrieves data from the stack:</p>
+              <ul>
+                <li>Loads data from current stack top</li>
+                <li>Increments SP by 2 (for 16-bit) or 4 (for 32-bit)</li>
+                <li>Cannot pop to immediate data</li>
+              </ul>
+              <div class="code-example">
+                POP BX ; Retrieve data from stack to BX
+              </div>
+            </div>
+
+            <h3><i class="fas fa-clone"></i> Special Stack Instructions</h3>
+
+            <table class="instruction-table">
+              <tr>
+                <th>Instruction</th>
+                <th>Operation</th>
+                <th>Available From</th>
+              </tr>
+              <tr>
+                <td>PUSHA/POPA</td>
+                <td>Push/pop all 16-bit general registers</td>
+                <td>80286</td>
+              </tr>
+              <tr>
+                <td>PUSHAD/POPAD</td>
+                <td>Push/pop all 32-bit general registers</td>
+                <td>80386</td>
+              </tr>
+              <tr>
+                <td>PUSHF/POPF</td>
+                <td>Push/pop 16-bit flags register</td>
+                <td>8086</td>
+              </tr>
+              <tr>
+                <td>PUSHFD/POPFD</td>
+                <td>Push/pop 32-bit EFLAGS register</td>
+                <td>80386</td>
+              </tr>
+            </table>
+          </div>
+
+          <div class="tab-content" id="string-tab">
+            <h3>
+              <i class="fas fa-text-width"></i> String Data Transfer
+              Instructions
+            </h3>
+
+            <div class="summary-card">
+              <h4><i class="fas fa-flag"></i> Direction Flag</h4>
+              <p>Controls auto-increment/decrement for SI and DI registers:</p>
+              <ul>
+                <li>CLD - Clear direction flag (auto-increment)</li>
+                <li>STD - Set direction flag (auto-decrement)</li>
+              </ul>
+            </div>
+
+            <div class="summary-card">
+              <h4><i class="fas fa-download"></i> LODS Instruction</h4>
+              <p>
+                Loads AL/AX/EAX with data from memory location addressed by SI:
+              </p>
+              <div class="code-example">LODSB ; Load byte from [SI] to AL</div>
+              <div class="code-example">LODSW ; Load word from [SI] to AX</div>
+              <div class="code-example">
+                LODSD ; Load dword from [SI] to EAX
+              </div>
+            </div>
+
+            <div class="summary-card">
+              <h4><i class="fas fa-upload"></i> STOS Instruction</h4>
+              <p>Stores AL/AX/EAX to extra segment memory addressed by DI:</p>
+              <div class="code-example">STOSB ; Store AL to [DI]</div>
+              <div class="code-example">STOSW ; Store AX to [DI]</div>
+              <div class="code-example">STOSD ; Store EAX to [DI]</div>
+            </div>
+
+            <div class="summary-card">
+              <h4><i class="fas fa-exchange-alt"></i> MOVS Instruction</h4>
+              <p>Transfers data from source [SI] to destination [DI]:</p>
+              <div class="code-example">
+                MOVSB ; Move byte from [SI] to [DI]
+              </div>
+              <div class="code-example">
+                MOVSW ; Move word from [SI] to [DI]
+              </div>
+              <div class="code-example">
+                MOVSD ; Move dword from [SI] to [DI]
+              </div>
+            </div>
+
+            <div class="summary-card">
+              <h4><i class="fas fa-sign-in-alt"></i> INS Instruction</h4>
+              <p>Inputs data from I/O device (DX) to memory [DI]:</p>
+              <div class="code-example">
+                INSB ; Input byte from port DX to [DI]
+              </div>
+              <div class="code-example">
+                INSW ; Input word from port DX to [DI]
+              </div>
+              <div class="code-example">
+                INSD ; Input dword from port DX to [DI]
+              </div>
+            </div>
+
+            <div class="summary-card">
+              <h4><i class="fas fa-sign-out-alt"></i> OUTS Instruction</h4>
+              <p>Outputs data from memory [SI] to I/O device (DX):</p>
+              <div class="code-example">
+                OUTSB ; Output byte from [SI] to port DX
+              </div>
+              <div class="code-example">
+                OUTSW ; Output word from [SI] to port DX
+              </div>
+              <div class="code-example">
+                OUTSD ; Output dword from [SI] to port DX
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="quiz-section">
+        <div class="quiz-header">
+          <h2><i class="fas fa-question-circle"></i> Assembly Language Quiz</h2>
+          <div>50 Questions</div>
+        </div>
+
+        <p>
+          Test your understanding of machine language, data movement
+          instructions, stack operations, and string instructions.
+        </p>
+
+        <div class="progress-bar">
+          <div class="progress" id="quiz-progress"></div>
+        </div>
+
+        <div id="quiz-container">
+          <!-- Questions will be inserted here by JavaScript -->
+        </div>
+
+        <div class="action-buttons">
+          <button id="submit-btn" class="btn">
+            <i class="fas fa-paper-plane"></i> Submit Answers
+          </button>
+          <button id="reset-btn" class="btn btn-reset">
+            <i class="fas fa-redo"></i> Reset Quiz
+          </button>
+        </div>
+
+        <div id="results" class="results">
+          <div class="score">
+            Your Score: <span id="score-value">0</span>/50
+          </div>
+          <div id="detailed-results"></div>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      <div class="container">
+        <p>
+          Microprocessors and Interfacing Systems | Lecture 4: Assembly Language
+          (Part 1)
+        </p>
+        <p>Based on "The Intel Microprocessors" by Ebrahim elghazaly | Chapter 4</p>
+      </div>
+    </footer>
+
+    <script>
+      // Quiz questions and answers
+      const quizData = [
+        {
+          question: "What is machine language?",
+          options: [
+            "Native binary code that the microprocessor uses as its instructions",
+            "A high-level programming language",
+            "Assembly language with mnemonics",
+            "A language for writing operating systems",
+          ],
+          correct: 0,
+        },
+        {
+          question:
+            "How long can machine language instructions vary in length?",
+          options: [
+            "1 to 13 bytes",
+            "1 to 4 bytes",
+            "2 to 8 bytes",
+            "4 to 16 bytes",
+          ],
+          correct: 0,
+        },
+        {
+          question:
+            "In the instruction format, what does the first byte typically contain?",
+          options: [
+            "Opcode and control bits (D and W)",
+            "Memory address",
+            "Immediate data",
+            "Segment register value",
+          ],
+          correct: 0,
+        },
+        {
+          question: "What does the D-bit in the opcode byte indicate?",
+          options: [
+            "Direction of data flow",
+            "Double word operation",
+            "Decimal adjustment",
+            "Debug mode",
+          ],
+          correct: 0,
+        },
+        {
+          question: "What does the W-bit in the opcode byte indicate?",
+          options: [
+            "Whether the operation is byte or word",
+            "Wait state insertion",
+            "Write protection",
+            "Window mode",
+          ],
+          correct: 0,
+        },
+        {
+          question:
+            "What is the purpose of the MOD field in the MOD-REG-R/M byte?",
+          options: [
+            "Specifies addressing mode and whether displacement is present",
+            "Specifies memory segment",
+            "Specifies operation mode",
+            "Specifies interrupt mode",
+          ],
+          correct: 0,
+        },
+        {
+          question:
+            "When MOD field contains 11, what addressing mode is selected?",
+          options: [
+            "Register addressing mode",
+            "Direct addressing mode",
+            "Immediate addressing mode",
+            "Indexed addressing mode",
+          ],
+          correct: 0,
+        },
+        {
+          question: "What does the instruction MOV BP, SP do?",
+          options: [
+            "Copies the contents of SP to BP",
+            "Copies the contents of BP to SP",
+            "Moves data from memory addressed by SP to BP",
+            "Moves data from memory addressed by BP to SP",
+          ],
+          correct: 0,
+        },
+        {
+          question: "What is the machine code for MOV BP, SP?",
+          options: ["8BEC", "8A15", "8BC5", "891C"],
+          correct: 0,
+        },
+        {
+          question: "What does the instruction MOV DL, [DI] do?",
+          options: [
+            "Transfers a byte from memory location addressed by DI to DL",
+            "Transfers DL to memory location addressed by DI",
+            "Adds DI to DL",
+            "Compares DL with memory at DI",
+          ],
+          correct: 0,
+        },
+        {
+          question:
+            "Which stack instruction stores all 16-bit general registers?",
+          options: ["PUSHA", "PUSHAD", "PUSHF", "PUSHALL"],
+          correct: 0,
+        },
+        {
+          question: "What does PUSHA instruction push onto the stack?",
+          options: [
+            "AX, CX, DX, BX, SP, BP, SI, DI",
+            "All segment registers",
+            "Only AX, BX, CX, DX",
+            "Flags register and IP",
+          ],
+          correct: 0,
+        },
+        {
+          question: "How many bytes of stack space does PUSHA require?",
+          options: ["16 bytes", "8 bytes", "32 bytes", "4 bytes"],
+          correct: 0,
+        },
+        {
+          question: "What happens to SP when a word is pushed onto the stack?",
+          options: [
+            "It is decremented by 2",
+            "It is incremented by 2",
+            "It remains unchanged",
+            "It is set to zero",
+          ],
+          correct: 0,
+        },
+        {
+          question: "Which instruction cannot be used with immediate data?",
+          options: ["POP", "PUSH", "MOV", "ADD"],
+          correct: 0,
+        },
+        {
+          question: "What does POPF instruction do?",
+          options: [
+            "Removes a word from the stack and places it into the flag register",
+            "Pushes flags onto the stack",
+            "Pops all registers from the stack",
+            "Pops the instruction pointer",
+          ],
+          correct: 0,
+        },
+        {
+          question: "Which instruction is illegal?",
+          options: ["POP CS", "PUSH CS", "POP DS", "PUSH ES"],
+          correct: 0,
+        },
+        {
+          question:
+            "What is the purpose of the direction flag in string operations?",
+          options: [
+            "Selects auto-increment or auto-decrement for DI and SI",
+            "Determines data segment for string operations",
+            "Controls interrupt direction",
+            "Sets string comparison direction",
+          ],
+          correct: 0,
+        },
+        {
+          question: "What does CLD instruction do?",
+          options: [
+            "Clears the direction flag (selects auto-increment)",
+            "Sets the direction flag (selects auto-decrement)",
+            "Clears the data segment",
+            "Clears the destination index",
+          ],
+          correct: 0,
+        },
+        {
+          question:
+            "Which register is used as source index in string operations?",
+          options: ["SI", "DI", "BX", "BP"],
+          correct: 0,
+        },
+        {
+          question:
+            "Which segment does DI register use by default in string operations?",
+          options: [
+            "Extra segment",
+            "Data segment",
+            "Stack segment",
+            "Code segment",
+          ],
+          correct: 0,
+        },
+        {
+          question: "What does LODSB instruction do?",
+          options: [
+            "Loads a byte from [SI] into AL and increments SI",
+            "Stores a byte from AL into [DI] and increments DI",
+            "Loads a byte from [DI] into AL and increments DI",
+            "Stores a byte from AL into [SI] and increments SI",
+          ],
+          correct: 0,
+        },
+        {
+          question: "What does STOSW instruction do?",
+          options: [
+            "Stores AX into [DI] and increments DI by 2",
+            "Stores AL into [DI] and increments DI by 1",
+            "Loads AX from [SI] and increments SI by 2",
+            "Stores AX into [SI] and increments SI by 2",
+          ],
+          correct: 0,
+        },
+        {
+          question: "Which instruction transfers data from [SI] to [DI]?",
+          options: ["MOVSB", "LODSB", "STOSB", "INSB"],
+          correct: 0,
+        },
+        {
+          question: "What does MOVSD instruction do?",
+          options: [
+            "Moves a doubleword from [SI] to [DI]",
+            "Moves a byte from [SI] to [DI]",
+            "Moves a word from [SI] to [DI]",
+            "Moves data from DX to [DI]",
+          ],
+          correct: 0,
+        },
+        {
+          question: "Which instruction inputs data from an I/O device?",
+          options: ["INSB", "OUTSB", "LODSB", "STOSB"],
+          correct: 0,
+        },
+        {
+          question:
+            "In INSB instruction, which register holds the I/O port address?",
+          options: ["DX", "AX", "SI", "DI"],
+          correct: 0,
+        },
+        {
+          question: "What does OUTSW instruction do?",
+          options: [
+            "Outputs a word from [SI] to I/O port in DX",
+            "Outputs a byte from [SI] to I/O port in DX",
+            "Inputs a word from I/O port in DX to [DI]",
+            "Outputs a word from AX to I/O port in DX",
+          ],
+          correct: 0,
+        },
+        {
+          question: "Which processors introduced PUSHA and POPA instructions?",
+          options: ["80286", "8086", "80386", "80486"],
+          correct: 0,
+        },
+        {
+          question:
+            "How many bytes does PUSHAD instruction require on the stack?",
+          options: ["32 bytes", "16 bytes", "8 bytes", "4 bytes"],
+          correct: 0,
+        },
+        {
+          question:
+            "What is the order of registers popped by POPA instruction?",
+          options: [
+            "DI, SI, BP, SP, BX, DX, CX, AX",
+            "AX, CX, DX, BX, SP, BP, SI, DI",
+            "SI, DI, BP, SP, BX, DX, CX, AX",
+            "AX, BX, CX, DX, SI, DI, BP, SP",
+          ],
+          correct: 0,
+        },
+        {
+          question:
+            "Which flag register instruction is available in 80386 and above?",
+          options: ["PUSHFD", "PUSHF", "POPF", "SAVEF"],
+          correct: 0,
+        },
+        {
+          question: "In 64-bit mode, which instructions do not function?",
+          options: [
+            "PUSHA and POPA",
+            "PUSH and POP",
+            "MOVS and LODS",
+            "INS and OUTS",
+          ],
+          correct: 0,
+        },
+        {
+          question: "What is the effect of PUSH CX instruction on SP?",
+          options: [
+            "SP decreases by 2",
+            "SP increases by 2",
+            "SP remains unchanged",
+            "SP is set to CX value",
+          ],
+          correct: 0,
+        },
+        {
+          question:
+            "When initializing the stack, which registers must be loaded?",
+          options: ["SS and SP", "CS and IP", "DS and SI", "ES and DI"],
+          correct: 0,
+        },
+        {
+          question: "What is the cyclical nature of segments?",
+          options: [
+            "The top location is contiguous with the bottom location",
+            "Segments can overlap completely",
+            "Segments can change size dynamically",
+            "Segments are always 64KB in size",
+          ],
+          correct: 0,
+        },
+        {
+          question:
+            "In protected mode, what selects 16- or 32-bit instruction mode?",
+          options: [
+            "D-bit in the descriptor",
+            "W-bit in the opcode",
+            "MOD field in instruction",
+            "Segment register value",
+          ],
+          correct: 0,
+        },
+        {
+          question:
+            "Which field in the instruction specifies scaled index addressing?",
+          options: ["Scaled-index byte", "MOD field", "REG field", "R/M field"],
+          correct: 0,
+        },
+        {
+          question:
+            "In 32-bit mode, which registers are used for string operations?",
+          options: ["EDI and ESI", "DI and SI", "EBX and ECX", "EDX and EAX"],
+          correct: 0,
+        },
+        {
+          question: "What is the main advantage of string instructions?",
+          options: [
+            "Efficient block data operations",
+            "Simpler syntax",
+            "Faster arithmetic operations",
+            "Better memory management",
+          ],
+          correct: 0,
+        },
+        {
+          question:
+            "Which instruction would you use to input a block of data from a disk?",
+          options: [
+            "INS instruction",
+            "MOVS instruction",
+            "LODS instruction",
+            "STOS instruction",
+          ],
+          correct: 0,
+        },
+        {
+          question:
+            "In the instruction MOV DL, [DI+1], how does the MOD field change?",
+          options: [
+            "Changes to 01 for 8-bit displacement",
+            "Changes to 10 for 16-bit displacement",
+            "Changes to 11 for register addressing",
+            "Remains the same as MOV DL, [DI]",
+          ],
+          correct: 0,
+        },
+        {
+          question: "What is the machine code for MOV DL, [DI]?",
+          options: ["8A15", "8BEC", "8A55", "8915"],
+          correct: 0,
+        },
+        {
+          question: "Which instruction copies the EFLAG register to the stack?",
+          options: ["PUSHFD", "PUSHF", "PUSHA", "PUSHAD"],
+          correct: 0,
+        },
+        {
+          question: "What does the instruction PUSH WORD PTR [BX] do?",
+          options: [
+            "Copies the word contents of memory addressed by BX onto the stack",
+            "Pushes BX register onto the stack",
+            "Pushes a byte from memory addressed by BX onto the stack",
+            "Pushes the segment value of BX onto the stack",
+          ],
+          correct: 0,
+        },
+        {
+          question: "In 64-bit mode, what does PUSH RSI do?",
+          options: [
+            "Copies RSI into the stack",
+            "Copies SI into the stack",
+            "Copies ESI into the stack",
+            "Is an illegal instruction",
+          ],
+          correct: 0,
+        },
+        {
+          question:
+            "Which instruction stores a quadword on the stack in 64-bit mode?",
+          options: [
+            "PUSH QWORD PTR [RDX]",
+            "PUSH DWORD PTR [RDX]",
+            "PUSH WORD PTR [RDX]",
+            "PUSH BYTE PTR [RDX]",
+          ],
+          correct: 0,
+        },
+        {
+          question: "What is the primary use of the LODS instruction?",
+          options: [
+            "Loading data from memory into accumulator for processing",
+            "Storing accumulator data to memory",
+            "Moving data between memory locations",
+            "Inputting data from I/O devices",
+          ],
+          correct: 0,
+        },
+        {
+          question:
+            "Which string instruction is typically used in a loop with REP prefix?",
+          options: [
+            "All of them (MOVS, STOS, LODS, INS, OUTS)",
+            "Only MOVS",
+            "Only STOS",
+            "Only LODS",
+          ],
+          correct: 0,
+        },
+      ];
+
+      // Initialize the quiz
+      document.addEventListener("DOMContentLoaded", function () {
+        const quizContainer = document.getElementById("quiz-container");
+        const submitButton = document.getElementById("submit-btn");
+        const resetButton = document.getElementById("reset-btn");
+        const resultsContainer = document.getElementById("results");
+        const scoreValue = document.getElementById("score-value");
+        const detailedResults = document.getElementById("detailed-results");
+        const progressBar = document.getElementById("quiz-progress");
+        const tabs = document.querySelectorAll(".tab");
+
+        let userAnswers = new Array(quizData.length).fill(null);
+
+        // Tab functionality
+        tabs.forEach((tab) => {
+          tab.addEventListener("click", function () {
+            const tabId = this.getAttribute("data-tab");
+
+            // Remove active class from all tabs
+            tabs.forEach((t) => t.classList.remove("active"));
+
+            // Add active class to clicked tab
+            this.classList.add("active");
+
+            // Hide all tab contents
+            document.querySelectorAll(".tab-content").forEach((content) => {
+              content.classList.remove("active");
+            });
+
+            // Show selected tab content
+            document.getElementById(`${tabId}-tab`).classList.add("active");
+          });
+        });
+
+        // Create quiz questions
+        function renderQuiz() {
+          quizContainer.innerHTML = "";
+
+          quizData.forEach((questionData, index) => {
+            const questionElement = document.createElement("div");
+            questionElement.className = "question";
+
+            const questionText = document.createElement("div");
+            questionText.className = "question-text";
+            questionText.innerHTML = `<span class="question-number">${
+              index + 1
+            }</span> ${questionData.question}`;
+            questionElement.appendChild(questionText);
+
+            const optionsContainer = document.createElement("div");
+            optionsContainer.className = "options";
+
+            questionData.options.forEach((option, optionIndex) => {
+              const optionElement = document.createElement("div");
+              optionElement.className = "option";
+              if (userAnswers[index] === optionIndex) {
+                optionElement.classList.add("selected");
+              }
+              optionElement.textContent = option;
+              optionElement.dataset.optionIndex = optionIndex;
+              optionElement.addEventListener("click", function () {
+                // Remove selected class from all options in this question
+                const allOptions =
+                  this.parentElement.querySelectorAll(".option");
+                allOptions.forEach((opt) => opt.classList.remove("selected"));
+
+                // Add selected class to clicked option
+                this.classList.add("selected");
+
+                // Store the selected answer
+                userAnswers[index] = optionIndex;
+
+                // Update progress
+                updateProgress();
+              });
+
+              optionsContainer.appendChild(optionElement);
+            });
+
+            questionElement.appendChild(optionsContainer);
+            quizContainer.appendChild(questionElement);
+          });
+
+          updateProgress();
+        }
+
+        function updateProgress() {
+          const answered = userAnswers.filter(
+            (answer) => answer !== null
+          ).length;
+          const progress = (answered / quizData.length) * 100;
+          progressBar.style.width = `${progress}%`;
+        }
+
+        // Submit button event listener
+        submitButton.addEventListener("click", function () {
+          const unanswered = userAnswers.filter(
+            (answer) => answer === null
+          ).length;
+
+          if (unanswered > 0) {
+            if (
+              !confirm(
+                `You have ${unanswered} unanswered questions. Submit anyway?`
+              )
+            ) {
+              return;
+            }
+          }
+
+          let score = 0;
+          detailedResults.innerHTML = "";
+
+          quizData.forEach((questionData, index) => {
+            const resultElement = document.createElement("div");
+            resultElement.className = "result-item";
+
+            if (userAnswers[index] === questionData.correct) {
+              score++;
+              resultElement.classList.add("result-correct");
+              resultElement.innerHTML = `<span class="correct-answer">Q${
+                index + 1
+              }: Correct!</span>`;
+            } else {
+              resultElement.classList.add("result-incorrect");
+              resultElement.innerHTML = `<span class="incorrect-answer">Q${
+                index + 1
+              }: Incorrect. Correct answer: ${
+                questionData.options[questionData.correct]
+              }</span>`;
+            }
+
+            detailedResults.appendChild(resultElement);
+          });
+
+          scoreValue.textContent = score;
+          resultsContainer.style.display = "block";
+
+          // Scroll to results
+          resultsContainer.scrollIntoView({ behavior: "smooth" });
+        });
+
+        // Reset button event listener
+        resetButton.addEventListener("click", function () {
+          userAnswers = new Array(quizData.length).fill(null);
+          renderQuiz();
+          resultsContainer.style.display = "none";
+        });
+
+        // Initial render
+        renderQuiz();
+      });
+    </script>
+  </body>
+</html>
